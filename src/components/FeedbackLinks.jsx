@@ -33,7 +33,7 @@ const FeedbackLinks = () => {
 
         setTerms(fetchedTerms);
 
-        // ✅ Auto-select first term
+        //  Auto-select first term
         if (fetchedTerms.length > 0) {
           setSelectedTerm(fetchedTerms[0]);
         }
@@ -57,7 +57,7 @@ const FeedbackLinks = () => {
             method: "GET",
             credentials: "include",
             headers: { "Content-Type": "application/json" },
-          }
+          },
         );
 
         const data = await res.json();
@@ -96,13 +96,15 @@ const FeedbackLinks = () => {
         {/* Header */}
         <div className="panel-card mb-5 flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-rose-600">Feedback workflow</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-rose-600">
+              Feedback workflow
+            </p>
             <h2 className="mt-1 text-xl font-extrabold text-slate-800">
-            Feedback Links by Term
+              Feedback Links by Term
             </h2>
           </div>
 
-          {/* ✅ Term Filter (NO ALL OPTION) */}
+          {/*  Term Filter (NO ALL OPTION) */}
           <select
             value={selectedTerm}
             onChange={(e) => setSelectedTerm(e.target.value)}

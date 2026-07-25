@@ -45,11 +45,20 @@ const Header = ({ isOpen, setIsOpen }) => {
     username = user.username.charAt(0).toUpperCase();
   }
   const handleIconClick = () => {
-    if (location.pathname === "/" && user.role === "faculty") {
+    if (
+      (location.pathname === "/" || location.pathname === "/login") &&
+      user.role === "faculty"
+    ) {
       navigate(`/faculty/${user.id}`);
-    } else if (location.pathname === "/" && user.role === "admin") {
+    } else if (
+      (location.pathname === "/" || location.pathname === "/login") &&
+      user.role === "admin"
+    ) {
       navigate(`/admin/${user.id}`);
-    } else if (location.pathname === "/" && user.role === "superAdmin") {
+    } else if (
+      (location.pathname === "/" || location.pathname === "/login") &&
+      user.role === "superAdmin"
+    ) {
       navigate(`/sAdmin/${user.id}`);
     }
   };
@@ -75,7 +84,9 @@ const Header = ({ isOpen, setIsOpen }) => {
           </div>
           <div className="leading-tight">
             <div className="logo-font text-xl font-bold">{institute}</div>
-            <span className="hidden text-[9px] font-bold uppercase tracking-[0.18em] text-rose-100/75 sm:block">Feedback workspace</span>
+            <span className="hidden text-[9px] font-bold uppercase tracking-[0.18em] text-rose-100/75 sm:block">
+              Feedback workspace
+            </span>
           </div>
         </div>
         {login && (

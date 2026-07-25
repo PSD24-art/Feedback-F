@@ -134,8 +134,12 @@ const FeedbackForm = () => {
           {/* Page Header */}
           <div className="mb-7 border-b border-slate-100 pb-6">
             <div className="mb-3 flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-100 text-sm">✦</span>
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-rose-600">Confidential student response</p>
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-100 text-sm">
+                ✦
+              </span>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-rose-600">
+                Confidential student response
+              </p>
             </div>
             <h1 className="mb-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
               Faculty Feedback Form
@@ -149,16 +153,22 @@ const FeedbackForm = () => {
 
           {/* Faculty & Subject Info */}
           <div className="mb-6 grid gap-4 rounded-2xl border border-rose-100 bg-gradient-to-br from-rose-50 via-white to-white p-5 sm:grid-cols-2">
-            <h2 className="sr-only">
-              Feedback Details
-            </h2>
+            <h2 className="sr-only">Feedback Details</h2>
             <p className="rounded-xl border border-white bg-white/80 p-3 text-sm font-medium text-slate-500 shadow-sm">
-              <span className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">Faculty</span>
-              <span className="font-bold text-rose-700">{facultyName || "Loading faculty..."}</span>
+              <span className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                Faculty
+              </span>
+              <span className="font-bold text-rose-700">
+                {facultyName || "Loading faculty..."}
+              </span>
             </p>
             <p className="rounded-xl border border-white bg-white/80 p-3 text-sm font-medium text-slate-500 shadow-sm">
-              <span className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">Subject</span>
-              <span className="font-bold text-rose-700">{subjectName || "Loading subject..."}</span>
+              <span className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                Subject
+              </span>
+              <span className="font-bold text-rose-700">
+                {subjectName || "Loading subject..."}
+              </span>
             </p>
           </div>
 
@@ -175,7 +185,9 @@ const FeedbackForm = () => {
           {!current ? (
             <>
               <div className="mb-6">
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-rose-600">Step 1 of 2</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-rose-600">
+                  Step 1 of 2
+                </p>
                 <h3 className="mb-2 mt-1 text-xl font-extrabold text-slate-800">
                   Student Information
                 </h3>
@@ -185,7 +197,10 @@ const FeedbackForm = () => {
                 </p>
               </div>
 
-              <form onSubmit={handleStudentDataSubmit} className="rounded-2xl border border-slate-200 bg-slate-50/60 p-5 space-y-5 sm:p-6">
+              <form
+                onSubmit={handleStudentDataSubmit}
+                className="rounded-2xl border border-slate-200 bg-slate-50/60 p-5 space-y-5 sm:p-6"
+              >
                 <div>
                   <label className="mb-1.5 block text-sm font-semibold text-slate-700">
                     Student Name
@@ -232,7 +247,9 @@ const FeedbackForm = () => {
             /* Step 2: Feedback Questions */
             <>
               <div className="mb-6">
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-rose-600">Step 2 of 2</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-rose-600">
+                  Step 2 of 2
+                </p>
                 <h3 className="mb-2 mt-1 text-xl font-extrabold text-slate-800">
                   Faculty Evaluation
                 </h3>
@@ -248,7 +265,9 @@ const FeedbackForm = () => {
                     key={IDX}
                     className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 shadow-sm sm:p-5"
                   >
-                    <p className="mb-4 text-sm font-bold leading-relaxed text-slate-800">{question}</p>
+                    <p className="mb-4 text-sm font-bold leading-relaxed text-slate-800">
+                      {question}
+                    </p>
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-5">
                       {[1, 2, 3, 4, 5].map((num) => (
                         <label
@@ -290,10 +309,7 @@ const FeedbackForm = () => {
                   Please ensure all questions are answered before submitting.
                 </div>
 
-                <button
-                  type="submit"
-                  className="basic_button mt-0 w-full py-3"
-                >
+                <button type="submit" className="basic_button mt-0 w-full py-3">
                   Submit Feedback
                 </button>
               </form>
