@@ -22,6 +22,7 @@ import SAdminDash from "./pages/sAdmin/SAdminDash";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AddFaculty from "./pages/admin/AddFaculty";
 import SkeletonCard from "./components/utilityComponents/SkeletonCard";
+import Settings from "./pages/Settings";
 
 function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -29,7 +30,9 @@ function App() {
   const location = useLocation();
 
   useEffect(() => {
-    if (["/", "/login", "/institution-form", "/demo"].includes(location.pathname)) {
+    if (
+      ["/", "/login", "/institution-form", "/demo"].includes(location.pathname)
+    ) {
       setShowSidebar(false);
     } else {
       setShowSidebar(true);
@@ -66,6 +69,7 @@ function App() {
             <Route path="/faculty/:id/form" element={<CreateForm />} />
             <Route path="/faculty/:id/links" element={<FeedbackLinks />} />
             <Route path="/faculty/:id/subject" element={<AddSubject />} />
+            <Route path="/faculty/:id/settings" element={<Settings />} />
             <Route
               path="/faculty/:id/feedback/:term/:subject"
               element={<FeedbackForm />}
@@ -81,9 +85,19 @@ function App() {
             {/* ADMIN */}
             <Route path="/admin/:id" element={<AdminDashboard />} />
             <Route path="/admin/:id/subject" element={<Subjects />} />
+            <Route path="/admin/:id/settings" element={<Settings />} />
             <Route path="/admin/:id/subjects/new" element={<AddSubject />} />
             <Route path="/admin/:id/faculty/new" element={<AddFaculty />} />
-            <Route path="*" element={<></>} />
+            <Route
+              path="*"
+              element={
+                <div>
+                  <b className="text-5xl underline underline-offset-2">
+                    4{`O`}4 Page Not found
+                  </b>
+                </div>
+              }
+            />
           </Routes>
         </main>
       </div>
