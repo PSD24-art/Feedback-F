@@ -8,6 +8,7 @@ const initialState = {
   isAuthenticated: !!storedUser,
   user: storedUser || null,
 };
+
 function authReducer(state, action) {
   switch (action.type) {
     case "LOGIN":
@@ -72,7 +73,6 @@ export function AuthProvider({ children }) {
     } catch (err) {
       console.error("Server logout failed, but clearing local state anyway");
     }
-
     dispatch({ type: "LOGOUT", payload: id });
   };
 
