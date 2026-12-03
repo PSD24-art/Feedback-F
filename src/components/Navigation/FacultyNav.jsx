@@ -47,9 +47,7 @@ const FacultyNav = ({
             : "max-h-0 opacity-0 hidden"
         } text-slate-600`}
       >
-        <div
-          className={`flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm transition hover:bg-rose-50 hover:text-rose-700 ${isActive(`/faculty/${id}/links`) ? "bg-rose-50 text-rose-700" : ""}`}
-        >
+        <div className={`flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm transition hover:bg-rose-50 hover:text-rose-700 ${isActive(`/faculty/${id}/links`) ? "bg-rose-50 text-rose-700" : ""}`}>
           <BarChart3 className="w-4 h-4" />
           <span
             className="text-sm"

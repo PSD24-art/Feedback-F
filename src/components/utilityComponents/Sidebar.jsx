@@ -9,6 +9,7 @@ import AdminNav from "../Navigation/AdminNav";
 import SuperAdminNav from "../Navigation/SuperAdminNav";
 
 export default function Sidebar({ isOpen, setIsOpen }) {
+  console.log("Sidebar Rendered");
   const location = useLocation();
   const isActive = (path) => location.pathname === path;
   const { user } = useAuth();
@@ -32,11 +33,6 @@ export default function Sidebar({ isOpen, setIsOpen }) {
     }, setLoading);
   };
 
-  const handleSettingsClick = () => {
-    console.log("Settings clicked");
-    navigate(`/${user.role}/${user.id}/settings`);
-  };
-
   return (
     <>
       {loading && <Loader />}
@@ -46,12 +42,8 @@ export default function Sidebar({ isOpen, setIsOpen }) {
         >
           <div className="flex h-full flex-col px-4 py-5">
             <div className="mb-5 border-b border-slate-100 px-3 pb-5">
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-rose-600">
-                Navigation menu
-              </p>
-              <h2 className="mt-1 text-base font-extrabold text-slate-800">
-                Control Panel
-              </h2>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-rose-600">Navigation menu</p>
+              <h2 className="mt-1 text-base font-extrabold text-slate-800">Control Panel</h2>
             </div>
 
             <nav className="flex flex-1 flex-col gap-1 text-slate-600">
@@ -73,10 +65,7 @@ export default function Sidebar({ isOpen, setIsOpen }) {
                 />
               )}
 
-              <div
-                onClick={handleSettingsClick}
-                className="mt-2 flex cursor-pointer items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition hover:bg-slate-100 hover:text-rose-700"
-              >
+              <div className="mt-2 flex cursor-pointer items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition hover:bg-slate-100 hover:text-rose-700">
                 <Settings className="w-5 h-5" />
                 <span>Settings</span>
               </div>

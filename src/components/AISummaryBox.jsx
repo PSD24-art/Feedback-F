@@ -6,12 +6,8 @@ function AISummaryBox({ aiSummary = [], handleGenerateSummary, aiSpinner }) {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(244,63,94,0.12),_transparent_60%)]" />
       <div className="relative flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
-          <h3 className="text-sm font-bold text-slate-900">
-            AI Development Summary
-          </h3>
-          <p className="text-[11px] text-slate-400">
-            Powered by actionable feedback insights
-          </p>
+          <h3 className="text-sm font-bold text-slate-900">AI Development Summary</h3>
+          <p className="text-[11px] text-slate-400">Powered by actionable feedback insights</p>
         </div>
         <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-rose-600">
           Live AI
@@ -26,12 +22,8 @@ function AISummaryBox({ aiSummary = [], handleGenerateSummary, aiSpinner }) {
               className={`rounded-2xl border border-slate-100 bg-slate-50 p-3 shadow-sm ${styles.card}`}
               style={{ animationDelay: `${index * 0.2}s` }}
             >
-              <h4 className="mb-1 text-sm font-semibold text-rose-700">
-                {point.title}
-              </h4>
-              <p className="text-sm leading-relaxed text-slate-600">
-                {point.description}
-              </p>
+              <h4 className="mb-1 text-sm font-semibold text-rose-700">{point.title}</h4>
+              <p className="text-sm leading-relaxed text-slate-600">{point.description}</p>
             </div>
           ))
         ) : (
@@ -56,14 +48,7 @@ function AISummaryBox({ aiSummary = [], handleGenerateSummary, aiSpinner }) {
                 fill="none"
                 viewBox="0 0 24 24"
               >
-                <circle
-                  className="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                ></circle>
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                 <path
                   className="opacity-75"
                   fill="currentColor"

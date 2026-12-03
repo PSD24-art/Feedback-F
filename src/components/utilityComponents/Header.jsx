@@ -3,27 +3,15 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Loader from "./Loader";
 import { Menu, X, ArrowLeft, GraduationCap } from "lucide-react";
-import fetchFn from "../../utils/fetchFn";
 
 const Header = ({ isOpen, setIsOpen }) => {
   const [loading, setLoading] = useState();
   const navigate = useNavigate();
   const location = useLocation();
-  const [profilePhoto, setProfilePhoto] = useState("");
   const { user, logout } = useAuth();
   const [login, setLogin] = useState(true);
   const [backBtn, setBackBtn] = useState(false);
   let username;
-
-  useEffect(() => {
-    async function getPhotoUrl() {
-      const img = await fetchFn(`/photo?userId=${user.id}`, "GET");
-      if (img) {
-        setProfilePhoto(img.photoUrl);
-      }
-    }
-    getPhotoUrl();
-  }, []);
 
   useEffect(() => {
     if (location.pathname === "/" && !user) {
@@ -72,8 +60,6 @@ const Header = ({ isOpen, setIsOpen }) => {
       user.role === "superAdmin"
     ) {
       navigate(`/sAdmin/${user.id}`);
-    } else {
-      navigate("/");
     }
   };
 
@@ -122,22 +108,11 @@ const Header = ({ isOpen, setIsOpen }) => {
 
         {user && !hideButtons && (
           <div className="flex items-center justify-center">
-            <div className="mr-2 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-sm font-semibold text-white shadow-md ring-2 ring-white/20 transition-all hover:scale-105 hover:ring-white/40">
+            <div className="mr-2 flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 text-sm font-bold text-white ring-1 ring-white/25">
               <button className="" onClick={handleIconClick}>
-                {profilePhoto ? (
-                  <img
-                    src={profilePhoto}
-                    alt={username}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <span className="uppercase tracking-wider">
-                    {username?.substring(0, 2) || "??"}
-                  </span>
-                )}
+                {username}
               </button>
             </div>
-
             <button
               className="z-50 rounded-xl bg-white/15 p-2 ring-1 ring-white/20 transition hover:bg-white/25 lg:hidden"
               onClick={() => setIsOpen(!isOpen)}

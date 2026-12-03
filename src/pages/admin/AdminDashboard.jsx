@@ -107,12 +107,8 @@ const AdminDashboard = () => {
         <div className="panel-card flex w-full flex-col p-4 md:order-2 md:h-full md:min-h-0 md:w-[300px]">
           {/* TOP — Fixed */}
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-rose-600">
-              Faculty directory
-            </p>
-            <h3 className="mb-3 mt-1 font-extrabold text-slate-800">
-              Faculties
-            </h3>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-rose-600">Faculty directory</p>
+            <h3 className="mb-3 mt-1 font-extrabold text-slate-800">Faculties</h3>
 
             <select
               value={selectedDepartment}
@@ -137,52 +133,20 @@ const AdminDashboard = () => {
             </div>
           ) : (
             <ul className="flex flex-1 gap-2 overflow-y-auto pr-1 scrollbar-hide md:min-h-0 md:flex-col">
-              {facultyList.map((faculty) => {
-                // 1. Get image and calculate initials fallback
-                const imageUrl = faculty?.profile?.imageUrl;
-                const initial = faculty.name
-                  ? faculty.name.split(" ")[1][0]
-                  : "?";
-
-                return (
-                  <li
-                    key={faculty._id}
-                    onClick={() => handleOnFacultyClick(faculty._id)}
-                    // Added "flex items-center gap-3 group" to align content and enable parent-based hover scaling
-                    className={`group flex items-center gap-3 min-w-[220px] md:min-w-0 p-3 border rounded-lg cursor-pointer transition ${
-                      selectedFacultyId === faculty._id
-                        ? "border-rose-200 bg-rose-50"
-                        : "border-slate-200 bg-white hover:border-rose-200 hover:bg-slate-50"
-                    }`}
-                  >
-                    {/* 2. Profile Photo Container */}
-                    <div className="relative flex-shrink-0 w-10 h-10">
-                      {imageUrl ? (
-                        <img
-                          src={imageUrl}
-                          alt={faculty.name}
-                          // "group-hover:scale-125" handles the bigger size on list item hover
-                          className="w-full h-full object-cover rounded-full transition-transform duration-200 group-hover:scale-125"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-slate-200 text-slate-700 font-bold rounded-full text-sm transition-transform duration-200 group-hover:scale-125">
-                          {initial}
-                        </div>
-                      )}
-                    </div>
-
-                    {/* 3. Text Info Container */}
-                    <div className="flex-1 min-w-0">
-                      <p className="font-semibold text-slate-800 truncate">
-                        {faculty.name}
-                      </p>
-                      <p className="mt-1 text-xs text-slate-500 truncate">
-                        {faculty.department}
-                      </p>
-                    </div>
-                  </li>
-                );
-              })}
+              {facultyList.map((faculty) => (
+                <li
+                  key={faculty._id}
+                  onClick={() => handleOnFacultyClick(faculty._id)}
+                  className={` min-w-[220px] md:min-w-0 p-3 border rounded-lg cursor-pointer transition ${
+                    selectedFacultyId === faculty._id
+                      ? "border-rose-200 bg-rose-50"
+                      : "border-slate-200 bg-white hover:border-rose-200 hover:bg-slate-50"
+                  }`}
+                >
+                  <p className="font-semibold text-slate-800">{faculty.name}</p>
+                  <p className="mt-1 text-xs text-slate-500">{faculty.department}</p>
+                </li>
+              ))}
             </ul>
           )}
 
